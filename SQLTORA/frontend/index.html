@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLtoRA v2 - SQL to Relational Algebra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>SQLtoRA v2</h1>
+            <p class="subtitle">SQL Query Compiler & Visualizer</p>
+        </header>
+        <section class="input-section">
+            <label for="sql-input">Enter SQL Query:</label>
+            <textarea id="sql-input" rows="6" placeholder="SELECT department_id, COUNT(*) AS cnt FROM employees GROUP BY department_id HAVING COUNT(*) > 5 ORDER BY cnt DESC;"></textarea>
+            <div class="button-group">
+                <button id="process-btn" class="btn btn-primary">Process Query</button>
+                <button id="clear-btn" class="btn btn-secondary">Clear</button>
+                <button id="schema-btn" class="btn btn-secondary">View Schema</button>
+            </div>
+        </section>
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+        <section id="results" class="results hidden">
+            <div class="stage" id="stage-tokens">
+                <div class="stage-header">
+                    <span class="stage-number">1</span>
+                    <h2>Tokenization</h2>
+                    <span class="stage-status"></span>
+                </div>
+                <div id="tokens-output" class="output"></div>
+            </div>
+            <div class="stage" id="stage-parse">
+                <div class="stage-header">
+                    <span class="stage-number">2</span>
+                    <h2>Parse Tree</h2>
+                    <span class="stage-status"></span>
+                </div>
+                <div id="parse-tree-output" class="output"></div>
+            </div>
+            <div class="stage" id="stage-ast">
+                <div class="stage-header">
+                    <span class="stage-number">3</span>
+                    <h2>AST</h2>
+                    <span class="stage-status"></span>
+                </div>
+                <div id="ast-output" class="output"></div>
+            </div>
+            <div class="stage" id="stage-semantic">
+                <div class="stage-header">
+                    <span class="stage-number">4</span>
+                    <h2>Semantic Analysis</h2>
+                    <span class="stage-status"></span>
+                </div>
+                <div id="semantic-output" class="output"></div>
+            </div>
+            <div class="stage" id="stage-ra">
+                <div class="stage-header">
+                    <span class="stage-number">5</span>
+                    <h2>Relational Algebra</h2>
+                    <span class="stage-status"></span>
+                </div>
+                <div id="ra-output" class="output"></div>
+            </div>
+        </section>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
